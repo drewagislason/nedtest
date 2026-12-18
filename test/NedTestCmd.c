@@ -49,6 +49,17 @@ pfnNedCmd_t aAllCmds[] =
   NedCmdCursorWordLeft,
   NedCmdCursorWordRight,
 
+  NedCmdCursorUpSelect,
+  NedCmdCursorDownSelect,
+  NedCmdCursorTopSelect,
+  NedCmdCursorBottomSelect,
+  NedCmdCursorHomeSelect,
+  NedCmdCursorEndSelect,
+  NedCmdCursorPgUpSelect,
+  NedCmdCursorPgDnSelect,
+  NedCmdCursorWordLeftSelect,
+  NedCmdCursorWordRightSelect,
+
   NedCmdDebug,
   NedCmdDoNothing,
 
@@ -90,6 +101,7 @@ pfnNedCmd_t aAllCmds[] =
   NedCmdFileSaveAs,
   NedCmdFileSaveAll,
   NedCmdFileToggleRdOnly,
+  NedCmdFileToggleBinary,
 
   NedCmdHelp,
   NedCmdHelpAbout,
@@ -111,6 +123,8 @@ pfnNedCmd_t aAllCmds[] =
   NedCmdMoveErrPrev,
   NedCmdMoveFunctionDown,
   NedCmdMoveFunctionUp,
+  NedCmdMoveFunctionDownSelect,
+  NedCmdMoveFunctionUpSelect,
   NedCmdMoveGotoLine,
   NedCmdMoveMatchBrace,
   NedCmdMovePosNext,

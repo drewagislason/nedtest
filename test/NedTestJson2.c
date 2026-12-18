@@ -329,8 +329,6 @@ void TcJsonPutComplex(void)
     TjLogFailed(len, szJson, strlen(szJson2Complex), szJson2Complex);
     NedTestFailed();
   }
-  free(szJson);
-
   // test pretty version
   len = TjPutComplex(NULL, sizeof(szJson), TRUE);
   if(len != strlen(szJson2ComplexPretty))
@@ -338,6 +336,7 @@ void TcJsonPutComplex(void)
     TjLogFailed(len, szJson, strlen(szJson2ComplexPretty), szJson2ComplexPretty);
     NedTestFailed();
   }
+  free(szJson);
   szJson = malloc(len + 1);
   if(!szJson)
     NedTestFailed();

@@ -26,6 +26,7 @@
 
 *///***********************************************************************************************
 #include <ctype.h>
+#include <unistd.h>
 #include "NedTest2.h"
 #include "NedLog.h"
 #include "NedUtilFile.h"
@@ -111,27 +112,122 @@ void * NedMenuNew(sNedMenuBar_t *pMenuBar, nedThemeIndex_t themeIndex)
 }
 
 /*-------------------------------------------------------------------------------------------------
-  Compare 2 text files. If there is a difference, returns -1 or 1, like strcmp() for files.
-  Returns 0 if files are the same.
+  The settings test data files store open file paths under the folder the tests were written in,
+  "/Users/drewg/Work/Git/ned/test/". Replace that folder with the current folder, or the other way
+  around, so the tests work from any folder. Returns a malloc'd string, NULL on error.
 -------------------------------------------------------------------------------------------------*/
-static int NsTestCompareFiles(const char *szFile1, const char *szFile2)
+#define SZ_TESTDATA_DIR   "/Users/drewg/Work/Git/ned/test/"
+#define SZ_TMP_SETTINGS   "tmp_settings.json"
+
+static char *NsTestSwapDir(const char *szText, const char *szFrom, const char *szTo)
 {
-  char   *pszFile1;
-  char   *pszFile2;
-  int     ret = 0;
+  size_t      fromLen = strlen(szFrom);
+  size_t      toLen   = strlen(szTo);
+  size_t      count   = 0;
+  const char *p;
+  char       *szOut;
+  char       *q;
 
-  pszFile1 = NedFileRead(szFile1);
-  pszFile2 = NedFileRead(szFile2);
-  if(pszFile1 && pszFile2)
+  for(p = strstr(szText, szFrom); p; p = strstr(p + fromLen, szFrom))
+    ++count;
+  szOut = malloc(strlen(szText) + count * (toLen > fromLen ? toLen - fromLen : 0) + 1);
+  if(!szOut)
+    return NULL;
+
+  q = szOut;
+  p = szText;
+  while(*p)
   {
-    ret = strcmp(pszFile1, pszFile2);
+    if(strncmp(p, szFrom, fromLen) == 0)
+    {
+      memcpy(q, szTo, toLen);
+      q += toLen;
+      p += fromLen;
+    }
+    else
+      *q++ = *p++;
   }
-  if(pszFile1)
-    free(pszFile1);
-  if(pszFile2)
-    free(pszFile2);
+  *q = '\0';
+  return szOut;
+}
 
+/*-------------------------------------------------------------------------------------------------
+  Current folder with a trailing '/'
+-------------------------------------------------------------------------------------------------*/
+static bool_t NsTestCwdDir(char *szDir, size_t size)
+{
+  size_t  len;
+
+  if(!getcwd(szDir, size - 1))
+    return FALSE;
+  len = strlen(szDir);
+  if(len + 2 > size)
+    return FALSE;
+  if(len == 0 || szDir[len - 1] != '/')
+  {
+    szDir[len] = '/';
+    szDir[len + 1] = '\0';
+  }
+  return TRUE;
+}
+
+/*-------------------------------------------------------------------------------------------------
+  Compare a saved settings file with a test data file, ignoring which folder the tests run from.
+  Returns 0 if the same.
+-------------------------------------------------------------------------------------------------*/
+static int NsTestCompareSaved(const char *szSaved, const char *szTestData)
+{
+  char   *pszSaved;
+  char   *pszTestData;
+  char   *pszNorm = NULL;
+  char    szCwd[PATH_MAX + 2];
+  int     ret = -1;
+
+  pszSaved = NedFileRead(szSaved);
+  pszTestData = NedFileRead(szTestData);
+  if(pszSaved && pszTestData && NsTestCwdDir(szCwd, sizeof(szCwd)))
+  {
+    pszNorm = NsTestSwapDir(pszSaved, szCwd, SZ_TESTDATA_DIR);
+    if(pszNorm)
+      ret = strcmp(pszNorm, pszTestData);
+  }
+  free(pszNorm);
+  free(pszSaved);
+  free(pszTestData);
   return ret;
+}
+
+/*-------------------------------------------------------------------------------------------------
+  Copy a settings test data file to SZ_TMP_SETTINGS, with the open file paths changed to the
+  current folder, so NedSettingsLoad() can open them. Returns SZ_TMP_SETTINGS, or NULL on error.
+-------------------------------------------------------------------------------------------------*/
+static const char *NsTestLocalSettings(const char *szTestData)
+{
+  char   *pszText;
+  char   *pszLocal;
+  char    szCwd[PATH_MAX + 2];
+  FILE   *fp;
+
+  pszText = NedFileRead(szTestData);
+  if(!pszText || !NsTestCwdDir(szCwd, sizeof(szCwd)))
+  {
+    free(pszText);
+    return NULL;
+  }
+  pszLocal = NsTestSwapDir(pszText, SZ_TESTDATA_DIR, szCwd);
+  free(pszText);
+  if(!pszLocal)
+    return NULL;
+  fp = fopen(SZ_TMP_SETTINGS, "w");
+  if(!fp)
+  {
+    free(pszLocal);
+    return NULL;
+  }
+  fputs(pszLocal, fp);
+  fclose(fp);
+  free(pszLocal);
+  return SZ_TMP_SETTINGS;
 }
 
 /*-------------------------------------------------------------------------------------------------
@@ -326,7 +422,7 @@ void TcSettingsSave(void)
     NedTestFailed();
   }
 
-  if(NsTestCompareFiles(szProjName, m_szProjName) != 0)
+  if(NsTestCompareSaved(szProjName, m_szProjName) != 0)
   {
     NedLogPrintf("  output .json didn't compare\n");
     NedTestFailed();
@@ -354,7 +450,7 @@ void TcSettingsLoad(void)
 
   NedLangInit();
   memset(&sEditor, 0, sizeof(sEditor));
-  err = NedSettingsLoad(&sEditor, m_szProjName, TRUE);
+  err = NedSettingsLoad(&sEditor, NsTestLocalSettings(m_szProjName), TRUE);
   if(err != NEDSET_ERR_NONE)
   {
     NedLogPrintf("  Failed to load settings\n");
@@ -521,7 +617,7 @@ void TcSettingsSetLang(void)
   NedLangInit();
   memset(&sEditor, 0, sizeof(sEditor));
 
-  err = NedSettingsLoad(&sEditor, "tcdata_Settings.json", TRUE);
+  err = NedSettingsLoad(&sEditor, NsTestLocalSettings("tcdata_Settings.json"), TRUE);
   if(err != NEDSET_ERR_NONE)
   {
     NedLogPrintf("  Failed to load settings\n");
@@ -576,7 +672,7 @@ void TcSettingsSetLang(void)
     NedTestFailed();
   }
 
-  if(NsTestCompareFiles("tcdata_SettingsLoad.json", szTmpName) != 0)
+  if(NsTestCompareSaved(szTmpName, "tcdata_SettingsLoad.json") != 0)
   {
     NedLogPrintf("  output .json didn't compare\n");
     NedTestFailed();

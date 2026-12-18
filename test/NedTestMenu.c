@@ -573,7 +573,7 @@ int main(int argc, char *argv[])
         NedLogPrintf("NOT in menu, curWin %p, menu %p\n", NedWinGetPicked(), m_hMenu);
 
         // get and do the command
-        pfnCmd = NedKeyMapGetCommand(key);
+        pfnCmd = NedKeyMapGetCommand(NED_KEY_FROM_FLY(key));
         NtmExec(pfnCmd);
 
         NedWinGoto(5,2);

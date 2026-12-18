@@ -22,6 +22,7 @@
 
 *///***********************************************************************************************
 #include <unistd.h>
+#include <sys/stat.h>
 #include "Ned.h"
 #include "NedLog.h"
 #include "NedTest2.h"
@@ -263,11 +264,11 @@ void TcFileNames(void)
     "",
     ""
   };
-  static char * aszDirOnlyHome[] =
+  char * aszDirOnlyHome[] =
   {
     "/Users/drewg/Git/ned/test/",
     "/Users/drewg/Git/ned/src/",
-    "/Users/drewg/Work/",
+    NULL,
     "C:\\work\\things\\",
     "",
     ""
@@ -286,9 +287,15 @@ void TcFileNames(void)
   unsigned      i;
   const char   *sz;
   char          szCwd[PATH_MAX];
+  char          szHomeWork[PATH_MAX];
+  const char   *szHome = getenv("HOME");
 
   // setup filenames
   getcwd(szCwd, sizeof(szCwd));
+
+  // "~/Work/" expands to $HOME/Work/, wherever the home folder is
+  snprintf(szHomeWork, sizeof(szHomeWork), "%s/Work/", szHome ? szHome : "");
+  aszDirOnlyHome[2] = szHomeWork;
 
   NedTestBegin();
   
@@ -363,19 +370,19 @@ void TcFileNew(void)
     "/folder/not/there",
     "/Users/drewg/Work/Git/ned/test",
     NULL,
-    "~/Work/Git/ned/test/tcdata_file.txt",
+    "tcdata_file.txt",
     "newfile.c",
     NULL
   };
-  static const char *aszExpectedPaths[] =
+  const char *aszExpectedPaths[] =
   {
     NULL,
     NULL,
     NULL,
-    "/Users/drewg/Work/Git/ned/test/untitled.txt",
-    "/Users/drewg/Work/Git/ned/test/tcdata_file.txt",
-    "/Users/drewg/Work/Git/ned/test/newfile.c",
-    "/Users/drewg/Work/Git/ned/test/untitled2.txt"
+    NULL,
+    NULL,
+    NULL,
+    NULL
   };
   static long      aFileSizes[] = { 0, 0, 0, 0, TCDATA_FILE_SIZE, 0, 0 };
   sNedFile_t       *pFile;
@@ -383,6 +390,22 @@ void TcFileNew(void)
   unsigned          i;
   long              fileSize;
   unsigned          expectedBufId;
+  char              szCwd[PATH_MAX];
+  char              szExpUntitled[PATH_MAX + 32];
+  char              szExpTcdata[PATH_MAX + 32];
+  char              szExpNewfile[PATH_MAX + 32];
+  char              szExpUntitled2[PATH_MAX + 32];
+
+  // expected paths are in the current folder, wherever the tests are run from
+  getcwd(szCwd, sizeof(szCwd));
+  snprintf(szExpUntitled,  sizeof(szExpUntitled),  "%s/untitled.txt",  szCwd);
+  snprintf(szExpTcdata,    sizeof(szExpTcdata),    "%s/tcdata_file.txt", szCwd);
+  snprintf(szExpNewfile,   sizeof(szExpNewfile),   "%s/newfile.c",    szCwd);
+  snprintf(szExpUntitled2, sizeof(szExpUntitled2), "%s/untitled2.txt", szCwd);
+  aszExpectedPaths[3] = szExpUntitled;
+  aszExpectedPaths[4] = szExpTcdata;
+  aszExpectedPaths[5] = szExpNewfile;
+  aszExpectedPaths[6] = szExpUntitled2;
 
   NedTestBegin();
 
@@ -639,10 +662,12 @@ void TcFileLoadEx(void)
   if(NedFileFree(NULL, pFile) != NULL)
     NedTestFailed();
 
+  // files/test is a binary (Mach-O) file that contains CR bytes. NedFileDetectType() now
+  // sets fCrLf from the raw bytes, so fCrLf is TRUE for this file.
   pFile = NedFileNew(NULL, "files/test");
   if(!NedFileIsFile(pFile))
     NedTestFailed();
-  if(pFile->fHardTabs != FALSE || pFile->tabSize != 0 || pFile->fCrLf != FALSE || pFile->fIsBinary != TRUE || pFile->fRdOnly != TRUE)
+  if(pFile->fHardTabs != FALSE || pFile->tabSize != 0 || pFile->fCrLf != TRUE || pFile->fIsBinary != TRUE || pFile->fRdOnly != TRUE)
   {
     NedLogPrintf("fHardTabs %u, tabSize %u, fCrLf %u, fRdOnly %u, fIsBinary\n", pFile->fHardTabs, pFile->tabSize, pFile->fCrLf, pFile->fRdOnly,
       pFile->fIsBinary);
@@ -651,6 +676,8 @@ void TcFileLoadEx(void)
   if(NedFileFree(NULL, pFile) != NULL)
     NedTestFailed();
 
+  // git stores files/rdonly.c as 100644, so make it read only here (git can't record 444)
+  chmod("files/rdonly.c", 0444);
   pFile = NedFileNew(NULL, "files/rdonly.c");
   if(!NedFileIsFile(pFile))
     NedTestFailed();
@@ -687,7 +714,9 @@ void TcFileList(void)
     "tcdata_file.txt",
     "tcdata_hello.txt",
     "tcdata_load.txt",
-    "tcdata_save.txt"
+    "tcdata_save.txt",
+    "tcdata_util1.txt",
+    "tcdata_util2.txt"
   };
 
   NedTestBegin();

@@ -49,6 +49,16 @@ void NedCmdCursorPgUp           (void){}
 void NedCmdCursorPgDn           (void){}
 void NedCmdCursorWordLeft       (void){}
 void NedCmdCursorWordRight      (void){}
+void NedCmdCursorUpSelect        (void){}
+void NedCmdCursorDownSelect      (void){}
+void NedCmdCursorTopSelect       (void){}
+void NedCmdCursorBottomSelect    (void){}
+void NedCmdCursorHomeSelect      (void){}
+void NedCmdCursorEndSelect       (void){}
+void NedCmdCursorPgUpSelect      (void){}
+void NedCmdCursorPgDnSelect      (void){}
+void NedCmdCursorWordLeftSelect  (void){}
+void NedCmdCursorWordRightSelect (void){}
 
 void NedCmdEditAutoComplete     (void){}
 void NedCmdEditBackspace        (void){}
@@ -94,6 +104,7 @@ void NedCmdFileSave             (void){}
 void NedCmdFileSaveAs           (void){}
 void NedCmdFileSaveAll          (void){}
 void NedCmdFileToggleRdOnly     (void){}
+void NedCmdFileToggleBinary     (void){}
 
 void NedCmdHelp                 (void){}
 void NedCmdHelpAbout            (void){}
@@ -116,6 +127,8 @@ void NedCmdMoveErrPrev          (void){}
 void NedCmdMoveFunctionDown     (void){}
 void NedCmdMoveFunctionList     (void){}
 void NedCmdMoveFunctionUp       (void){}
+void NedCmdMoveFunctionDownSelect (void){}
+void NedCmdMoveFunctionUpSelect (void){}
 void NedCmdMoveGotoLine         (void){}
 void NedCmdMoveMatchBrace       (void){}
 void NedCmdMovePosNext          (void){}

@@ -23,6 +23,7 @@
   @ingroup    ned_test
 *///***********************************************************************************************
 #include <unistd.h>
+#include <sys/stat.h>
 #include "Ned.h"
 #include "NedLog.h"
 #include "NedTest2.h"
@@ -93,6 +94,9 @@ void TcUtilFindInFolder(void)
 void TcUtilInfoGet(void)
 {
   sNedFileInfo_t  sInfo;
+
+  // git stores files/rdonly.c as 100644, so make it read only here (git can't record 444)
+  chmod("files/rdonly.c", 0444);
 
   NedTestBegin();
 

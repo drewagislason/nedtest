@@ -106,7 +106,7 @@ void TcKeyMapShowKeys(void)
   for(i = 0; i < FLY_KEY_NONE; ++i)
   {
     key = (flyKey_t)i;
-    pfnCmd = NedKeyMapGetCommand(key);
+    pfnCmd = NedKeyMapGetCommand(NED_KEY_FROM_FLY(key));
     if(pfnCmd && pfnCmd != NedCmdDoNothing && pfnCmd != NedCmdEditInsertSelf)
     {
       pKeyCmds[numKeys].szKey = NtkCopy(FlyKeyName(key));
@@ -161,7 +161,7 @@ void TcKeyMapShowKeys(void)
   // expected number of default keys bound to commands
   if(NedTestAutomated())
   {
-    if(numKeys != 99) 
+    if(numKeys != 117)
       NedTestFailed();
   }
   // let user decide if they look right
