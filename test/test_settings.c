@@ -1,5 +1,5 @@
 /*!************************************************************************************************
-  @file NedTestSettings.c
+  @file test_settings.c
 
   @brief  Test Ned setting functions.
 
@@ -78,7 +78,7 @@ static const char           m_szTheme[]     = "Natural";
 static const sTestFile_t    m_aOpenFiles[]  =
 {
   { SZ_PROJ_NAME,         99, 1, 0, 16, FALSE },
-  { "NedTestSettings.c", 133, 1, 2, 24, TRUE },
+  { "test_settings.c", 133, 1, 2, 24, TRUE },
   { NULL }
 };
 static const sTestPosPair_t  m_aBookmarks[]  = { {1, 99}, {0, 200}, {0, 0} };

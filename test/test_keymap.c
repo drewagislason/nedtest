@@ -1,5 +1,5 @@
 /*!************************************************************************************************
-  @file NedTestKeyMap.c
+  @file test_keymap.c
 
   @brief  Ned KeyMap And MenuMap Tests
 

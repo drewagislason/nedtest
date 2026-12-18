@@ -1,5 +1,5 @@
 /*!************************************************************************************************
-  @file NedTestUtf8.c
+  @file test_utf8.c
 
   @brief  Test cases for ned UTF-8 support: NedUtf8CharLen/Get/Put, NedUtf8CharWidth,
           NedUtf8WidthAt, point movement by UTF-8 character, and NedPointSearch() with UTF-8.

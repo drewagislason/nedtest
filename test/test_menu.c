@@ -1,5 +1,5 @@
 /*!************************************************************************************************
-  @file NedTestMenu.c
+  @file test_menu.c
 
   @brief  NedTestMenu - Tests the menuing system and the NedKeyMap functionality.
 
@@ -334,7 +334,7 @@ void NtmFileOpen(void)
 -------------------------------------------------------------------------------------------------*/
 bool_t NtmFileOpenRecentSubMenu(flyKey_t key, unsigned *pSubItem)
 {
-  const char   *aszRecentFiles[] = { "Ned.h", "../docs/NedManual.md", "../test/NedTestMenu.c" };
+  const char   *aszRecentFiles[] = { "Ned.h", "../docs/NedManual.md", "../test/test_menu.c" };
   unsigned      i;
 
   if(m_FileOpenRecent.ppStrings == NULL)
@@ -605,7 +605,7 @@ int main(int argc, char *argv[])
     pszResult = m_szMTestSkipped;
   NedLogPrintf("----- TcMenuUser -----\n----- TcMenuUser(%s) -----\n", pszResult);
 
-  // return the code via file to NedTestAll.c
+  // return the code via file to test_all.c
   if(fMachineReadable)
   {
     remove(m_szRetCodeFile);

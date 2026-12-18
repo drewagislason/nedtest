@@ -386,7 +386,7 @@ test_utf8: mkout $(OBJ_TEST_NEDUTF8)
 clean:
 	rm -rf out/
 	rm -f *.log
-	rm -f test_*
+	rm -f test_all test_ansi test_buffer test_cmd test_file test_json2 test_key test_keymap test_lang test_list test_log test_mem test_menu test_msg test_point test_poslist test_settings test_sig test_simple test_theme test_undo test_utf8 test_utils test_view test_win
 	rm -f tmp*
 	rm -f json_hello
 	rm -f win_example
@@ -408,85 +408,85 @@ $(OUT)/FlyKey.o: $(FLYLIBC)/lib/FlyKey.c $(FLYLIBC)/inc/FlyKey.h $(FLYLIBC)/inc/
 $(OUT)/NedTest2.o: NedTest2.c NedTest2.h $(DEPS)
 	$(CC) $(CFLAGS) $@ $<
 
-$(OUT)/NedTestAll.o: NedTestAll.c NedTest2.h $(DEPS)
+$(OUT)/NedTestAll.o: test_all.c NedTest2.h $(DEPS)
 	$(CC) $(CFLAGS) $@ $<
 
-$(OUT)/NedTestAnsi.o: NedTestAnsi.c NedTest2.h $(DEPS)
+$(OUT)/NedTestAnsi.o: test_ansi.c NedTest2.h $(DEPS)
 	$(CC) $(CFLAGS) $@ $<
 
 $(OUT)/NedTestAssert.o: NedTestAssert.c NedTest2.h $(DEPS)
 	$(CC) $(CFLAGS) $@ $<
 
-$(OUT)/NedTestBuffer.o: NedTestBuffer.c ../../ned/inc/NedBuffer.h $(DEPS)
+$(OUT)/NedTestBuffer.o: test_buffer.c ../../ned/inc/NedBuffer.h $(DEPS)
 	$(CC) -DUNIT_TEST=1 $(CFLAGS) $@ $<
 
-$(OUT)/NedTestCmd.o: NedTestCmd.c ../../ned/inc/NedCmd.h $(DEPS)
+$(OUT)/NedTestCmd.o: test_cmd.c ../../ned/inc/NedCmd.h $(DEPS)
 	$(CC) $(CFLAGS) $@ $<
 
 $(OUT)/NedTestCmdEmpty.o: NedTestCmdEmpty.c $(DEPS)
 	$(CC) $(CFLAGS) $@ $<
 
-$(OUT)/NedTestFile.o: NedTestFile.c ../../ned/inc/NedFile.h $(DEPS)
+$(OUT)/NedTestFile.o: test_file.c ../../ned/inc/NedFile.h $(DEPS)
 	$(CC) -DUNIT_TEST=1 $(CFLAGS) $@ $<
 
-$(OUT)/NedTestJson2.o: NedTestJson2.c ../../ned/inc/NedJson2.h $(DEPS)
+$(OUT)/NedTestJson2.o: test_json2.c ../../ned/inc/NedJson2.h $(DEPS)
 	$(CC) $(CFLAGS) $@ $<
 
-$(OUT)/NedTestKey.o: NedTestKey.c NedTest2.h $(DEPS)
+$(OUT)/NedTestKey.o: test_key.c NedTest2.h $(DEPS)
 	$(CC) $(CFLAGS) $@ $<
 
-$(OUT)/NedTestKeyMap.o: NedTestKeyMap.c ../../ned/inc/NedKeyMap.h $(DEPS)
+$(OUT)/NedTestKeyMap.o: test_keymap.c ../../ned/inc/NedKeyMap.h $(DEPS)
 	$(CC) $(CFLAGS) $@ $<
 
-$(OUT)/NedTestLang.o: NedTestLang.c ../../ned/inc/NedLanguage.h $(DEPS)
+$(OUT)/NedTestLang.o: test_lang.c ../../ned/inc/NedLanguage.h $(DEPS)
 	$(CC) $(CFLAGS) $@ $<
 
-$(OUT)/NedTestList.o: NedTestList.c ../../ned/inc/NedList.h $(DEPS)
+$(OUT)/NedTestList.o: test_list.c ../../ned/inc/NedList.h $(DEPS)
 	$(CC) $(CFLAGS) $@ $<
 
-$(OUT)/NedTestLog.o: NedTestLog.c ../../ned/inc/NedLog.h $(DEPS)
+$(OUT)/NedTestLog.o: test_log.c ../../ned/inc/NedLog.h $(DEPS)
 	$(CC) $(CFLAGS) $@ $<
 
-$(OUT)/NedTestMem.o: NedTestMem.c ../../ned/inc/NedMem.h $(DEPS)
+$(OUT)/NedTestMem.o: test_mem.c ../../ned/inc/NedMem.h $(DEPS)
 	$(CC) -DUNIT_TEST=1 $(CFLAGS) $@ $<
 
-$(OUT)/NedTestMenu.o: NedTestMenu.c ../../ned/inc/NedMenu.h $(DEPS)
+$(OUT)/NedTestMenu.o: test_menu.c ../../ned/inc/NedMenu.h $(DEPS)
 	$(CC) $(CFLAGS) $@ $<
 
-$(OUT)/NedTestMsg.o: NedTestMsg.c ../../ned/inc/NedMsg.h $(DEPS)
+$(OUT)/NedTestMsg.o: test_msg.c ../../ned/inc/NedMsg.h $(DEPS)
 	$(CC) $(CFLAGS) $@ $<
 
-$(OUT)/NedTestPoint.o: NedTestPoint.c ../../ned/inc/NedPoint.h $(DEPS)
+$(OUT)/NedTestPoint.o: test_point.c ../../ned/inc/NedPoint.h $(DEPS)
 	$(CC) -DUNIT_TEST=1 $(CFLAGS) $@ $<
 
-$(OUT)/NedTestPosList.o: NedTestPosList.c ../../ned/inc/NedPosList.h $(DEPS)
+$(OUT)/NedTestPosList.o: test_poslist.c ../../ned/inc/NedPosList.h $(DEPS)
 	$(CC) $(CFLAGS) $@ $<
 
-$(OUT)/NedTestSettings.o: NedTestSettings.c ../../ned/inc/NedEditor.h $(DEPS)
+$(OUT)/NedTestSettings.o: test_settings.c ../../ned/inc/NedEditor.h $(DEPS)
 	$(CC) $(CFLAGS) $@ $<
 
-$(OUT)/NedTestSig.o: NedTestSig.c NedTest2.h $(DEPS)
+$(OUT)/NedTestSig.o: test_sig.c NedTest2.h $(DEPS)
 	$(CC) $(CFLAGS) $@ $<
 
-$(OUT)/NedTestSimple.o: NedTestSimple.c $(DEPS)
+$(OUT)/NedTestSimple.o: test_simple.c $(DEPS)
 	$(CC) $(CFLAGS) $@ $<
 
-$(OUT)/NedTestTheme.o: NedTestTheme.c ../../ned/inc/NedTheme.h $(DEPS)
+$(OUT)/NedTestTheme.o: test_theme.c ../../ned/inc/NedTheme.h $(DEPS)
 	$(CC) $(CFLAGS) $@ $<
 
-$(OUT)/NedTestView.o: NedTestView.c ../../ned/inc/NedView.h $(DEPS)
+$(OUT)/NedTestView.o: test_view.c ../../ned/inc/NedView.h $(DEPS)
 	$(CC) $(CFLAGS) $@ $<
 
-$(OUT)/NedTestUndo.o: NedTestUndo.c ../../ned/inc/NedUndo.h $(DEPS)
+$(OUT)/NedTestUndo.o: test_undo.c ../../ned/inc/NedUndo.h $(DEPS)
 	$(CC) $(CFLAGS) $@ $<
 
-$(OUT)/NedTestUtils.o: NedTestUtils.c ../../ned/inc/NedUtilFile.h ../../ned/inc/NedUtilStr.h $(DEPS)
+$(OUT)/NedTestUtils.o: test_utils.c ../../ned/inc/NedUtilFile.h ../../ned/inc/NedUtilStr.h $(DEPS)
 	$(CC) $(CFLAGS) $@ $<
 
-$(OUT)/NedTestUtf8.o: NedTestUtf8.c ../../ned/inc/NedUtilStr.h ../../ned/inc/NedPoint.h $(DEPS)
+$(OUT)/NedTestUtf8.o: test_utf8.c ../../ned/inc/NedUtilStr.h ../../ned/inc/NedPoint.h $(DEPS)
 	$(CC) $(CFLAGS) $@ $<
 
-$(OUT)/NedTestWin.o: NedTestWin.c ../../ned/inc/NedWin.h $(DEPS)
+$(OUT)/NedTestWin.o: test_win.c ../../ned/inc/NedWin.h $(DEPS)
 	$(CC) $(CFLAGS) $@ $<
 
 $(OUT)/json_hello.o: json_hello.c ../../ned/inc/NedJson.h $(DEPS)

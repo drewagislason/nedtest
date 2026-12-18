@@ -1,5 +1,5 @@
 /*!************************************************************************************************
-  @file NedTestUtils.c
+  @file test_utils.c
 
   @brief  Ned File Test Cases for Utility Functions
 

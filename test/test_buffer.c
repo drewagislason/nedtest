@@ -1,5 +1,5 @@
 /*!************************************************************************************************
-  @file NedTestBuffer.c
+  @file test_buffer.c
 
   @brief  Ned Buffer Test Cases
 

@@ -72,7 +72,7 @@ const char m_szMTestStart[]    = "$TEST_START";
 const char m_szMTestPassed[]   = "$PASSED";
 const char m_szMTestFailed[]   = "$FAILED";
 const char m_szMTestSkipped[]  = "$SKIPPED";
-const char m_szRetCodeFile[]   = "testall.tmp"; // see NedTestAll.c
+const char m_szRetCodeFile[]   = "testall.tmp"; // see test_all.c
 
 /*---------------------------------------------------------------------------
   Process command-line and Display header info into log file

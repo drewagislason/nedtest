@@ -1,5 +1,5 @@
 /*!************************************************************************************************
-  @file NedTestUndo.c
+  @file test_undo.c
 
   @brief  Test Ned Undo functions
 

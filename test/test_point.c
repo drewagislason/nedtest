@@ -1,5 +1,5 @@
 /*!************************************************************************************************
-  @file NedTestPoint.c
+  @file test_point.c
 
   @brief  Test Ned Point functions
 

@@ -1,5 +1,5 @@
 /*!************************************************************************************************
-  @file NedTestCmdsEmpty.c
+  @file NedTestCmdEmpty.c
 
   @brief  All the commands, empty (do nothing)
 

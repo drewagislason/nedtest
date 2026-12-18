@@ -1,5 +1,5 @@
 /*!************************************************************************************************
-  @file NedTestWin.c
+  @file test_win.c
 
   @brief  Test Ned Window subsystem
 

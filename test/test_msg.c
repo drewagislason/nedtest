@@ -1,5 +1,5 @@
 /*!************************************************************************************************
-  @file NedTestMsg.c
+  @file test_msg.c
 
   @brief  NedTestMenu - Tests the message and status bar functionality
 
@@ -124,7 +124,7 @@ void TcStatusBar(void)
   static const char   *aszFilePath[] =
   {
     "file.c",
-    "/Users/drewgislason/Documents/Work/Git/ned/test/NedTestMsg.c",
+    "/Users/drewgislason/Documents/Work/Git/ned/test/test_msg.c",
     "/Users/drewgislason/Documents/Work/Git/ned/test/untitled",
     "/Users/drewg/NedManual.md",
   };

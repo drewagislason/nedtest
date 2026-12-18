@@ -1,5 +1,5 @@
 /*!************************************************************************************************
-  @file NedTestSimple.c
+  @file test_simple.c
 
   @brief  Ned Key Unit Test
 

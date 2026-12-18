@@ -1,5 +1,5 @@
 /*!************************************************************************************************
-  @file NedTestLang.c
+  @file test_lang.c
 
   @brief  Ned Language Test Cases
 

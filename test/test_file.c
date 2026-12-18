@@ -1,5 +1,5 @@
 /*!************************************************************************************************
-  @file NedTestFile.c
+  @file test_file.c
 
   @brief  Ned File Test Cases
 
@@ -239,7 +239,7 @@ void TcFileNames(void)
 {
   static char * aszPaths[] =
   {
-    "/Users/drewg/Git/ned/test/NedTestFile.c",
+    "/Users/drewg/Git/ned/test/test_file.c",
     "/Users/drewg/Git/ned/src/",
     "~/Work/myfile.c",
     "C:\\work\\things\\hello world.py",
@@ -248,7 +248,7 @@ void TcFileNames(void)
   };
   static char * aszNameOnly[] =
   {
-    "NedTestFile.c",
+    "test_file.c",
     "",
     "myfile.c",
     "hello world.py",
@@ -273,10 +273,10 @@ void TcFileNames(void)
     "",
     ""
   };
-  static int aFit[]      = { 21, 11, 14, 28, 7, 12 };
+  static int aFit[]      = { 19, 11, 14, 28, 7, 12 };
   static char * aszFit[] =
   {
-    "...test/NedTestFile.c",
+    "...test/test_file.c",
     "...ned/src/",
     "...rk/myfile.c",
     "...ork\\things\\hello world.py",
@@ -301,7 +301,7 @@ void TcFileNames(void)
   
   // test NedStrLastSlash()
   sz = NedStrLastSlash(aszPaths[0]);
-  if(!sz || *sz != '/' || sz[1] != 'N')
+  if(!sz || *sz != '/' || sz[1] != 't')
     NedTestFailed();
 
   // test NedStrNameOnly()
@@ -364,11 +364,11 @@ void TcFileNames(void)
 *///-----------------------------------------------------------------------------------------------
 void TcFileNew(void)
 {
-  static const char *aszPaths[] =
+  const char *aszPaths[] =
   {
     ".",
     "/folder/not/there",
-    "/Users/drewg/Work/Git/ned/test",
+    NULL,   // filled in below with the current folder, which is a folder on any machine
     NULL,
     "tcdata_file.txt",
     "newfile.c",
@@ -398,6 +398,10 @@ void TcFileNew(void)
 
   // expected paths are in the current folder, wherever the tests are run from
   getcwd(szCwd, sizeof(szCwd));
+  // a folder can't be opened as a file. Use the current folder, not a fixed path such as
+  // "/Users/drewg/Work/Git/ned/test": if that folder doesn't exist but its parent does,
+  // NedFileNew() treats it as a new file and succeeds.
+  aszPaths[2] = szCwd;
   snprintf(szExpUntitled,  sizeof(szExpUntitled),  "%s/untitled.txt",  szCwd);
   snprintf(szExpTcdata,    sizeof(szExpTcdata),    "%s/tcdata_file.txt", szCwd);
   snprintf(szExpNewfile,   sizeof(szExpNewfile),   "%s/newfile.c",    szCwd);
