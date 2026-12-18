@@ -214,6 +214,18 @@ void NedTestFree(hTestSuite_t hSuite)
   }
 }
 
+/*-------------------------------------------------------------------------------------------------
+  Returns TRUE if the screen has a nonzero number of rows and columns
+-------------------------------------------------------------------------------------------------*/
+bool_t NT_HasScreen(void)
+{
+  unsigned rows = 0;
+  unsigned cols = 0;
+
+  AnsiGetRowsCols(&rows, &cols);
+  return (rows > 0) && (cols > 0);
+}
+
 /*!------------------------------------------------------------------------------------------------
   Free the test suite
 
@@ -248,6 +260,12 @@ void NedTestRun(hTestSuite_t hSuite)
     {
       NT_Begin();
       NT_Skipped();
+    }
+    else if((NT_Case()->opts & TC_SCREEN) && !NT_HasScreen())
+    {
+      // a test that uses the screen fails if the screen has no size, instead of asserting
+      NT_Begin();
+      NT_Failed("screen has no size", __FILE__, __LINE__);
     }
     else if(NT_Case()->pfnTestCase)
       (NT_Case()->pfnTestCase)();

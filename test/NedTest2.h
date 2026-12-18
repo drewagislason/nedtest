@@ -73,6 +73,7 @@ void NT_Failed  (const char *szExpr, const char *szFile, unsigned line);
 void NT_Skipped (void);
 void NT_Passed  (void);
 void NT_Begin   (void);
+bool_t NT_HasScreen(void);
 
 
 // API

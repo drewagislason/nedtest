@@ -311,11 +311,13 @@ int main(int argc, char *argv[])
   pTheme = NedThemeGet(NEDTHEME_CLASSIC);
   NedStatusBarSetTheme(pTheme);
   NedKeyMapFactory();
-  NtmPrepScreen();
+  if(NT_HasScreen())
+    NtmPrepScreen();
 
   NedTestRun(hSuite);
 
-  NedWinClearScreen(FLYATTR_RESET);
+  if(NT_HasScreen())
+    NedWinClearScreen(FLYATTR_RESET);
   ret = NedTestSummary(hSuite);
   NedTestFree(hSuite);
 

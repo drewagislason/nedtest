@@ -556,7 +556,8 @@ int main(int argc, char *argv[])
 
   NedThemeInit();
   NedLangInit();
-  NedViewInit();
+  if(NT_HasScreen())
+    NedViewInit();
   NedStatusBarSetTheme(NedThemeGet(NEDTHEME_NATURAL));
 
   NedLogMaskSet(NEDLOG_VIEW);
